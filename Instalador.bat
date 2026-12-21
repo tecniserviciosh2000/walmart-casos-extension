@@ -36,7 +36,7 @@ echo Descargando la ultima version de la extension desde GitHub...
 set "PS_TEMP=%TEMP%\ext_install_script.ps1"
 (
 echo $ErrorActionPreference = 'Stop'
-echo $zipUrl = 'https://github.com/tecniserviciosh2000/walmart-casos-extension/archive/refs/heads/main.zip'
+echo $zipUrl = 'https://github.com/tecniserviciosh2000/walmart-casos-extension/archive/refs/heads/Honduras.zip'
 echo $zipFile = "$env:TEMP\ext_install.zip"
 echo $extractTemp = "$env:TEMP\ext_temp_install"
 echo if (Test-Path $zipFile^) { Remove-Item $zipFile -Force }
@@ -46,7 +46,7 @@ echo Invoke-WebRequest -Uri $zipUrl -OutFile $zipFile -UseBasicParsing
 echo Write-Host 'Extrayendo...'
 echo Expand-Archive -Path $zipFile -DestinationPath $extractTemp -Force
 echo if (-not (Test-Path '%INSTALL_DIR%'^)^) { New-Item -ItemType Directory -Force -Path '%INSTALL_DIR%' ^| Out-Null }
-echo Copy-Item -Path "$extractTemp\walmart-casos-extension-main\*" -Destination '%INSTALL_DIR%' -Recurse -Force
+echo Copy-Item -Path "$extractTemp\walmart-casos-extension-Honduras\*" -Destination '%INSTALL_DIR%' -Recurse -Force
 echo Remove-Item $zipFile -Force
 echo Remove-Item $extractTemp -Recurse -Force
 echo Write-Host 'Descarga completada.'

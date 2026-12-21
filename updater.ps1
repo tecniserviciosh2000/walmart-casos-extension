@@ -14,7 +14,7 @@ function Write-Log($message) {
 
 Write-Log "--- Iniciando comprobación de actualización ---"
 
-$remoteUrl = 'https://raw.githubusercontent.com/tecniserviciosh2000/walmart-casos-extension/main/manifest.json'
+$remoteUrl = 'https://raw.githubusercontent.com/tecniserviciosh2000/walmart-casos-extension/Honduras/manifest.json'
 $localManifestPath = "$installPath\manifest.json"
 
 try {
@@ -36,7 +36,7 @@ try {
         if ($localVersion -ne $remoteVersion) {
             Write-Log "Actualización detectada. Descargando nueva versión en formato ZIP..."
             
-            $zipUrl = "https://github.com/tecniserviciosh2000/walmart-casos-extension/archive/refs/heads/main.zip"
+            $zipUrl = "https://github.com/tecniserviciosh2000/walmart-casos-extension/archive/refs/heads/Honduras.zip"
             $zipFile = "$env:TEMP\walmart-extension-update.zip"
             $extractTemp = "$env:TEMP\walmart-extension-temp"
             
@@ -49,7 +49,7 @@ try {
                 Expand-Archive -Path $zipFile -DestinationPath $extractTemp -Force
                 
                 # Copiar los archivos extraídos (Github añade una carpeta raíz con el nombre del repo y la rama)
-                $sourcePath = "$extractTemp\walmart-casos-extension-main\*"
+                $sourcePath = "$extractTemp\walmart-casos-extension-Honduras\*"
                 Copy-Item -Path $sourcePath -Destination $installPath -Recurse -Force
                 
                 # Limpiar la basura
